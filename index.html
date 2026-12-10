@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메타 뮤즈(Meta Muse) 초보자 완전 정복 가이드북</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #f8fafc);
+    color: var(--foreground, #17181c);
+    font-family: var(--font-sans, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: 15.5px;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Local guide palette tokens (never redefining Orca :root tokens) */
+  .gb-shell {
+    --gb-accent: #0064e0;
+    --gb-accent-soft: rgba(0, 100, 224, 0.10);
+    --gb-teal: #0d9488;
+    --gb-teal-soft: rgba(13, 148, 136, 0.11);
+    --gb-amber: #b45309;
+    --gb-amber-soft: rgba(217, 119, 6, 0.12);
+    --gb-purple: #6d28d9;
+    --gb-purple-soft: rgba(109, 40, 217, 0.10);
+    --gb-rose: #be123c;
+    --gb-rose-soft: rgba(225, 29, 72, 0.10);
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+  }
+
+  /* Sticky Left Sidebar TOC (Book Navigation) */
+  .gb-sidebar {
+    position: sticky;
+    top: 0;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 20px 14px 28px;
+    background: var(--card, #ffffff);
+    border-right: 1px solid var(--border, #e2e8f0);
+    scrollbar-width: thin;
+  }
+  .gb-brand {
+    padding: 0 8px 14px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+  }
+  .gb-brand-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--foreground, #17181c);
+  }
+  .gb-brand-title span { color: var(--gb-accent); }
+  .gb-brand-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 3px;
+  }
+  .gb-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gb-accent);
+    background: var(--gb-accent-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .gb-brand-link:hover {
+    text-decoration: underline;
+  }
+  .gb-ch-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border, #e2e8f0);
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+  }
+  .gb-ch-footer-brand {
+    font-weight: 700;
+    color: var(--foreground, #334155);
+  }
+  .gb-ch-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gb-ch-footer a {
+    color: var(--gb-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .gb-ch-footer a:hover {
+    text-decoration: underline;
+  }
+  .gb-hero-linkbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .gb-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    color: #0064e0;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .gb-hero-btn.ghost {
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .gb-invite-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: var(--card, #ffffff);
+    border: 2px dashed var(--gb-amber);
+    border-radius: 12px;
+  }
+  .gb-invite-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .gb-invite-label {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--foreground, #17181c);
+  }
+  .gb-invite-hint {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 2px;
+  }
+  .gb-invite-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gb-invite-code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    padding: 6px 15px;
+    border-radius: 9px;
+    user-select: all;
+  }
+  .gb-copy-btn {
+    appearance: none;
+    border: 1px solid var(--gb-amber);
+    background: var(--gb-amber-soft);
+    color: var(--gb-amber);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .gb-copy-btn:hover {
+    background: var(--gb-amber);
+    color: #ffffff;
+  }
+  .gb-copy-btn.copied {
+    background: var(--gb-teal);
+    border-color: var(--gb-teal);
+    color: #ffffff;
+  }
+  .gb-copy-btn-sm {
+    appearance: none;
+    border: 1px solid var(--gb-amber);
+    background: var(--card, #ffffff);
+    color: var(--gb-amber);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .gb-copy-btn-sm.copied {
+    background: var(--gb-teal);
+    border-color: var(--gb-teal);
+    color: #ffffff;
+  }
+  .gb-invite-steps {
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--foreground, #334155);
+  }
+  .gb-invite-steps strong {
+    display: inline;
+    font-size: 13px;
+  }
+  .gb-code-inline {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--gb-amber);
+    background: var(--gb-amber-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+    user-select: all;
+  }
+  .gb-nav-group {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, #64748b);
+    padding: 12px 10px 4px;
+  }
+  .gb-nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground, #334155);
+    line-height: 1.4;
+  }
+  .gb-nav a:hover {
+    background: var(--accent, #eff6ff);
+    color: var(--accent-foreground, #0064e0);
+  }
+  .gb-nav-num {
+    flex: 0 0 auto;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gb-accent);
+    background: var(--gb-accent-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* Mobile Collapsible TOC */
+  .gb-mobile-toc {
+    display: none;
+    margin-bottom: 18px;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    padding: 12px 16px;
+  }
+  .gb-mobile-toc summary {
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--foreground, #17181c);
+    list-style: none;
+  }
+  .gb-mobile-toc summary::-webkit-details-marker { display: none; }
+  .gb-mobile-toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .gb-mobile-toc-grid a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground, #334155);
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+  }
+
+  @media (max-width: 860px) {
+    .gb-shell { grid-template-columns: 1fr; }
+    .gb-sidebar { display: none; }
+    .gb-mobile-toc { display: block; }
+  }
+
+  /* Main Reading Column */
+  .gb-main {
+    padding: 24px 28px 64px;
+    max-width: 860px;
+  }
+  @media (max-width: 640px) {
+    .gb-main { padding: 16px 14px 48px; }
+  }
+
+  /* Cover Hero */
+  .gb-hero {
+    background: linear-gradient(135deg, #0b1220 0%, #172554 55%, #0064e0 100%);
+    color: #ffffff;
+    border-radius: var(--radius, 16px);
+    padding: 32px 28px;
+    margin-bottom: 28px;
+  }
+  .gb-hero-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .gb-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 3.6vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  .gb-hero p {
+    margin: 0 0 20px;
+    font-size: 15.5px;
+    color: rgba(255,255,255,0.88);
+    max-width: 640px;
+  }
+  .gb-hero-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .gb-hero-pill {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .gb-hero-pill strong { display: block; font-size: 14px; color: #ffffff; }
+  .gb-hero-pill span { font-size: 12px; color: rgba(255,255,255,0.82); }
+
+  /* Chapters */
+  .gb-chapter {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 14px);
+    padding: 28px 26px;
+    margin-bottom: 24px;
+    scroll-margin-top: 16px;
+  }
+  @media (max-width: 640px) {
+    .gb-chapter { padding: 20px 16px; }
+  }
+  .gb-ch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+  }
+  .gb-ch-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gb-accent);
+    background: var(--gb-accent-soft);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .gb-ch-part {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+    font-weight: 600;
+  }
+  .gb-chapter h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .gb-chapter h3 {
+    margin: 22px 0 10px;
+    font-size: 16.5px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .gb-lead {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: var(--muted-foreground, #475569);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  /* Real Screenshot Showcase (Side-by-Side Book Layout) */
+  .gb-shot-split {
+    display: grid;
+    grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+    margin: 16px 0 18px;
+  }
+  @media (max-width: 680px) {
+    .gb-shot-split { grid-template-columns: 1fr; }
+  }
+  .gb-shot-frame {
+    background: var(--background, #f1f5f9);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+  }
+  .gb-shot-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 11px;
+    display: block;
+    margin: 0 auto;
+  }
+  .gb-shot-cap {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground, #64748b);
+    line-height: 1.45;
+  }
+
+  /* 2-Shot or 3-Shot Gallery */
+  .gb-shot-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0 18px;
+  }
+
+  /* Cards & Grids */
+  .gb-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin: 14px 0 16px;
+  }
+  .gb-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+  }
+  .gb-card {
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    padding: 16px 18px;
+  }
+  .gb-card-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: var(--foreground, #17181c);
+  }
+  .gb-card p:last-child, .gb-card ul:last-child { margin-bottom: 0; }
+
+  /* Tables */
+  .gb-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 16px;
+  }
+  table.gb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .gb-table th, .gb-table td {
+    padding: 11px 13px;
+    border: 1px solid var(--border, #e2e8f0);
+    text-align: left;
+    vertical-align: top;
+  }
+  .gb-table th {
+    background: var(--secondary, #f1f5f9);
+    color: var(--secondary-foreground, #0f172a);
+    font-weight: 700;
+  }
+
+  /* Callouts */
+  .gb-callout {
+    border-radius: var(--radius, 12px);
+    padding: 15px 18px;
+    margin: 16px 0;
+    border-left: 4px solid var(--gb-accent);
+    background: var(--gb-accent-soft);
+    font-size: 14.5px;
+  }
+  .gb-callout.teal { border-left-color: var(--gb-teal); background: var(--gb-teal-soft); }
+  .gb-callout.amber { border-left-color: var(--gb-amber); background: var(--gb-amber-soft); }
+  .gb-callout.purple { border-left-color: var(--gb-purple); background: var(--gb-purple-soft); }
+  .gb-callout.rose { border-left-color: var(--gb-rose); background: var(--gb-rose-soft); }
+  .gb-callout strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+  /* Prompt Cards */
+  .gb-prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+  }
+  .gb-prompt {
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: var(--radius, 12px);
+    padding: 14px 16px;
+  }
+  .gb-prompt-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+    background: var(--gb-accent);
+    color: #ffffff;
+  }
+  .gb-prompt-badge.good { background: var(--gb-teal); }
+  .gb-prompt-badge.bad { background: var(--gb-rose); }
+  .gb-prompt-badge.purple { background: var(--gb-purple); }
+  .gb-prompt-q {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--foreground, #17181c);
+  }
+  .gb-prompt-note {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    color: var(--muted-foreground, #64748b);
+  }
+
+  /* Chips */
+  .gb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  .gb-chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--secondary, #f1f5f9);
+    color: var(--secondary-foreground, #1e293b);
+    border: 1px solid var(--border, #e2e8f0);
+  }
+
+  /* Accordion FAQ */
+  details.gb-faq {
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  details.gb-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--foreground, #17181c);
+  }
+  details.gb-faq p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--muted-foreground, #475569);
+  }
+
+  /* Step Flow */
+  .gb-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .gb-step {
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  .gb-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gb-accent);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .gb-step h4 { margin: 0 0 5px; font-size: 14.5px; }
+  .gb-step p { margin: 0; font-size: 13px; color: var(--muted-foreground, #64748b); }
+
+  /* Checklist */
+  .gb-check { list-style: none; padding-left: 0; }
+  .gb-check li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 12px;
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .gb-check-icon { color: var(--gb-teal); font-weight: 900; flex: 0 0 auto; }
+
+  /* Print Styles (Clean eBook PDF Export) */
+  @media print {
+    .gb-sidebar, .gb-mobile-toc { display: none !important; }
+    .gb-shell { display: block !important; }
+    .gb-main { max-width: none !important; padding: 0 !important; }
+    .gb-chapter {
+      border: none !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin-bottom: 18px;
+      padding: 10mm 4mm !important;
+    }
+    body { background: #ffffff !important; color: #111827 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="gb-shell">
+
+  <!-- Left Sticky Book Navigation -->
+  <aside class="gb-sidebar" aria-label="가이드북 목차">
+    <div class="gb-brand">
+      <div class="gb-brand-title"><span>Meta Muse</span> 가이드북</div>
+      <div class="gb-brand-sub">한국 초보 사용자를 위한 완전 입문서 · 실제 앱 화면 수록</div>
+      <a class="gb-brand-link" href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">🌐 김부장월드 바로가기 ↗</a>
+    </div>
+    <nav class="gb-nav">
+      <div class="gb-nav-group">Part 1 · 시작하기</div>
+      <a href="#ch-01"><span class="gb-nav-num">01</span>메타 뮤즈란 무엇인가?</a>
+      <a href="#ch-02"><span class="gb-nav-num">02</span>설치 · 요금제 · 10억 토큰</a>
+      <a href="#ch-03"><span class="gb-nav-num">03</span>실제 폰 앱 화면 완전 해부</a>
+
+      <div class="gb-nav-group">Part 2 · 핵심 기능 &amp; 세팅</div>
+      <a href="#ch-04"><span class="gb-nav-num">04</span>기본 사용 4단계 흐름</a>
+      <a href="#ch-05"><span class="gb-nav-num">05</span>첫날 권한 &amp; 커넥터 연결</a>
+      <a href="#ch-06"><span class="gb-nav-num">06</span>한국 제휴 서비스 총정리</a>
+      <a href="#ch-07"><span class="gb-nav-num">07</span>아이디어 · 목표 · 스페이스</a>
+
+      <div class="gb-nav-group">Part 3 · 실전 프롬프트 40선</div>
+      <a href="#ch-08"><span class="gb-nav-num">08</span>잘 시키는 4요소 위임 공식</a>
+      <a href="#ch-09"><span class="gb-nav-num">09</span>예시 ① 일상 · 생활 관리</a>
+      <a href="#ch-10"><span class="gb-nav-num">10</span>예시 ② 한국 쇼핑 · 배달</a>
+      <a href="#ch-11"><span class="gb-nav-num">11</span>예시 ③ 여행 · 티켓 예약</a>
+      <a href="#ch-12"><span class="gb-nav-num">12</span>예시 ④ 업무 · 이메일 · 일정</a>
+      <a href="#ch-13"><span class="gb-nav-num">13</span>예시 ⑤ 크리에이터 · 재무</a>
+
+      <div class="gb-nav-group">Part 4 · 고수 꿀팁 &amp; 보안</div>
+      <a href="#ch-14"><span class="gb-nav-num">14</span>메인챗 vs 사이드챗 분할법</a>
+      <a href="#ch-15"><span class="gb-nav-num">15</span>토큰 절약 &amp; 효율 꿀팁 6선</a>
+      <a href="#ch-16"><span class="gb-nav-num">16</span>보안 구조 &amp; 주의사항</a>
+      <a href="#ch-17"><span class="gb-nav-num">17</span>첫 주 7일 미션 &amp; FAQ</a>
+    </nav>
+  </aside>
+
+  <!-- Main eBook Content -->
+  <main class="gb-main">
+
+    <!-- Mobile Collapsible TOC -->
+    <details class="gb-mobile-toc">
+      <summary>📖 전체 목차 펼쳐보기 (총 17장 · 실제 앱 화면 7종 수록)</summary>
+      <div class="gb-mobile-toc-grid">
+        <a href="#ch-01">01. 메타 뮤즈란 무엇인가?</a>
+        <a href="#ch-02">02. 설치 · 요금제 · 10억 토큰</a>
+        <a href="#ch-03">03. 실제 폰 앱 화면 완전 해부</a>
+        <a href="#ch-04">04. 기본 사용 4단계 흐름</a>
+        <a href="#ch-05">05. 첫날 권한 &amp; 커넥터 연결</a>
+        <a href="#ch-06">06. 한국 제휴 서비스 총정리</a>
+        <a href="#ch-07">07. 아이디어 · 목표 · 스페이스</a>
+        <a href="#ch-08">08. 잘 시키는 4요소 위임 공식</a>
+        <a href="#ch-09">09. 예시 ① 일상 · 생활 관리</a>
+        <a href="#ch-10">10. 예시 ② 한국 쇼핑 · 배달</a>
+        <a href="#ch-11">11. 예시 ③ 여행 · 티켓 예약</a>
+        <a href="#ch-12">12. 예시 ④ 업무 · 이메일 · 일정</a>
+        <a href="#ch-13">13. 예시 ⑤ 크리에이터 · 재무</a>
+        <a href="#ch-14">14. 메인챗 vs 사이드챗 분할법</a>
+        <a href="#ch-15">15. 토큰 절약 &amp; 효율 꿀팁 6선</a>
+        <a href="#ch-16">16. 보안 구조 &amp; 주의사항</a>
+        <a href="#ch-17">17. 첫 주 7일 미션 &amp; FAQ</a>
+      </div>
+    </details>
+
+    <!-- COVER HERO -->
+    <header class="gb-hero">
+      <span class="gb-hero-badge">KOREA EDITION · BEGINNER'S GUIDEBOOK</span>
+      <h1>메타 뮤즈(Meta Muse)<br>초보자 완전 정복 가이드북</h1>
+      <p>질문만 주고받던 AI 챗봇에서 벗어나, 내 대신 웹을 탐색하고 문서·예약·쇼핑·일정까지 끝내는 개인용 AI 에이전트 '뮤즈'. 실제 한국어 앱 화면 7종과 바로 써먹는 40가지 실전 예시, 토큰 절약 꿀팁까지 한 권으로 정리했습니다.</p>
+      <div class="gb-hero-pills">
+        <div class="gb-hero-pill"><strong>실제 한국어 앱 화면</strong><span>공식 iOS 앱 화면 7종 수록</span></div>
+        <div class="gb-hero-pill"><strong>실전 예시 40선</strong><span>일상·쇼핑·여행·업무·재무</span></div>
+        <div class="gb-hero-pill"><strong>한국 제휴 완벽 반영</strong><span>무신사·올리브영·요기요·쏘카</span></div>
+        <div class="gb-hero-pill"><strong>초보자 꿀팁 총망라</strong><span>초대코드·사이드챗·스페이스</span></div>
+      </div>
+      <div class="gb-hero-linkbar">
+        <a class="gb-hero-btn" href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 바로가기 ↗</a>
+        <a class="gb-hero-btn ghost" href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">김부장월드 AI 인사이트 더 보기 ↗</a>
+      </div>
+    </header>
+
+    <!-- CHAPTER 01 -->
+    <section class="gb-chapter" id="ch-01">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 01</span>
+        <span class="gb-ch-part">Part 1 · 시작하기</span>
+      </div>
+      <h2>메타 뮤즈(Meta Muse)란 무엇인가?</h2>
+      <p class="gb-lead">기존 AI가 "물어보면 대답해 주는 백과사전"이었다면, 메타 뮤즈는 <strong>"목표를 맡기면 전용 컴퓨터로 직접 움직여 끝내는 개인 비서"</strong>입니다.</p>
+
+      <div class="gb-shot-split">
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-01.jpg" alt="메타 뮤즈 실제 한국어 앱 화면 - 이메일에서 현장 학습 동의서 PDF를 자동 작성하고 신청까지 제안하는 모습">
+          <div class="gb-shot-cap">[실제 앱 화면 ①] 이메일 속 양식을 스스로 찾아 작성하고 후속 알림까지 제안</div>
+        </div>
+        <div>
+          <h3>뮤즈가 기존 챗봇과 결정적으로 다른 3가지</h3>
+          <ul>
+            <li><strong>전용 클라우드 컴퓨터(Secure VM) 보유:</strong> 사용자마다 독립된 가상 컴퓨터와 브라우저가 주어집니다. 앱을 닫고 폰을 꺼도 백그라운드에서 계속 일합니다.</li>
+            <li><strong>내 앱을 연결해 대신 행동:</strong> Gmail, 구글 캘린더, 인스타그램, 국내 쇼핑·여행 앱을 연결해 정보를 모으고 초안·예약·비교표까지 만들어 줍니다.</li>
+            <li><strong>먼저 챙겨주는 능동형 비서:</strong> 오른쪽 화면처럼 이메일에 온 마감 서류를 미리 작성해 두고 "대신 신청하고 이메일 보낼까요?"라고 먼저 물어봅니다.</li>
+          </ul>
+          <div class="gb-callout teal">
+            <strong>가장 쉬운 이해법</strong>
+            챗봇에게는 <em>"현장 학습 동의서 쓰는 법 알려줘"</em>라고 묻지만, 뮤즈에게는 <em>"이메일에 온 현장 학습 동의서를 작성해서 PDF로 정리해 두고, 제출 전 확인해 줘"</em>라고 <strong>일을 통째로 맡깁니다.</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="gb-table-wrap">
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>기존 AI 챗봇 (ChatGPT, Meta AI 등)</th>
+              <th>메타 뮤즈 (Meta Muse)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>역할</strong></td>
+              <td>질문 답변, 글쓰기, 요약 중심</td>
+              <td>목표 수립 → 웹 탐색 → 비교 → 실행·트래커 제작</td>
+            </tr>
+            <tr>
+              <td><strong>작업 지속성</strong></td>
+              <td>대화창을 닫으면 작업 종료</td>
+              <td>전용 클라우드 VM에서 백그라운드 지속 실행</td>
+            </tr>
+            <tr>
+              <td><strong>결과물 형태</strong></td>
+              <td>주로 채팅 텍스트 답변</td>
+              <td>PDF, 표, 맞춤형 미니 앱(스페이스), 예약 준비, 이메일 초안</td>
+            </tr>
+            <tr>
+              <td><strong>안전장치</strong></td>
+              <td>텍스트 정책 필터링</td>
+              <td>센티널(Sentinel) 감시 + 결제·발송 전 <strong>거부/허용</strong> 승인 필수</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (01 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 02 -->
+    <section class="gb-chapter" id="ch-02">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 02</span>
+        <span class="gb-ch-part">Part 1 · 시작하기</span>
+      </div>
+      <h2>설치 방법 · 요금제 · 가입 48시간 10억 토큰 챙기기</h2>
+      <p class="gb-lead">메타 뮤즈는 무료로 모든 핵심 기능을 체험할 수 있으며, 기기별 장점에 맞춰 함께 쓰면 훨씬 편리합니다.</p>
+
+      <div class="gb-grid-3">
+        <div class="gb-card">
+          <div class="gb-card-title">스마트폰 앱 (필수 추천)</div>
+          <p>App Store / Google Play에서 <strong>Meta Muse</strong> 설치. 실시간 승인 알림(거부/허용), 음성 모드, 이동 중 아이디어 확인에 가장 최적화되어 있습니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">PC 웹 &amp; Mac 앱</div>
+          <p>웹(<code>muse.ai</code>) 및 Mac 데스크톱 앱 지원. 넓은 화면에서 긴 비교표, 라이브러리 문서, VM 브라우저를 확인할 때 편리합니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">태블릿(iPad) &amp; WhatsApp</div>
+          <p>iPad에서는 왼쪽 사이드 패널 + 오른쪽 메인 채팅 2분할 화면을 제공하며, WhatsApp 연동 대화도 지원합니다.</p>
+        </div>
+      </div>
+
+      <h3>요금제 비교 (기능 동일 · 주간 토큰 한도만 차이)</h3>
+      <div class="gb-table-wrap">
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>플랜</th>
+              <th>월 요금</th>
+              <th>주간 토큰 한도</th>
+              <th>추천 대상</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Free (무료)</strong></td>
+              <td>무료 ($0)</td>
+              <td>주 최대 1억 토큰</td>
+              <td>입문자 · 일상 쇼핑 비교 · 캘린더 정리 · 커넥터 체험</td>
+            </tr>
+            <tr>
+              <td><strong>Power</strong></td>
+              <td>월 $20</td>
+              <td>주 5억 토큰</td>
+              <td>매일 업무·이메일·리서치 자동화를 쓰는 직장인·크리에이터</td>
+            </tr>
+            <tr>
+              <td><strong>Maximum</strong></td>
+              <td>월 $100</td>
+              <td>주 30억 토큰</td>
+              <td>대규모 다단계 자동화·헤비 에이전트 워크플로우 사용자</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gb-callout amber">
+        <strong>🎁 가입 직후 꼭 챙길 꿀팁: 48시간 이내 초대코드 입력!</strong>
+        신규 가입 후 <strong>48시간 이내</strong>에 앱 설정에서 초대코드(리딤코드)를 입력하면, 입력한 사람과 제공한 사람 <strong>모두에게 보너스 토큰(10억 토큰 등)</strong>이 지급되는 프로모션이 운영됩니다. 가입 직후 놓치지 말고 아래 초대코드를 입력해 보세요! *(※ 시기 및 지역 정책에 따라 보상 조건은 변동될 수 있습니다.)*
+        <div class="gb-invite-box">
+          <div class="gb-invite-top">
+            <div>
+              <div class="gb-invite-label">✨ 김부장월드 추천 초대코드 (가입 후 48시간 이내 입력)</div>
+              <div class="gb-invite-hint">※ 두 번째 글자는 숫자 0이 아닌 <strong>알파벳 대문자 O</strong>입니다. 오타 방지를 위해 복사 버튼을 눌러 바로 붙여넣으세요!</div>
+            </div>
+            <div class="gb-invite-action">
+              <span class="gb-invite-code">2ONXM8</span>
+              <button type="button" class="gb-copy-btn" data-copy="2ONXM8">📋 코드 복사</button>
+            </div>
+          </div>
+          <div class="gb-invite-steps">
+            <strong>📍 뮤즈 앱에 붙여넣는 위치 (회원가입 직후 로그인 상태에서 진행):</strong><br>
+            • <strong>스마트폰 앱:</strong> 앱 로그인 → <strong>설정(⚙)</strong> → <strong>일반(General)</strong> → <strong>[초대 코드 사용]</strong> (또는 <em>Redeem invite code / Redeem token</em>) → 복사한 코드 붙여넣기<br>
+            • <strong>PC 웹(<code>muse.ai</code>):</strong> 왼쪽 하단 <strong>설정(⚙)</strong> → <strong>일반(General)</strong> → <strong>[초대 코드 사용]</strong> → 붙여넣기 (앞뒤 공백 없이 확인)
+          </div>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (02 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 03 -->
+    <section class="gb-chapter" id="ch-03">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 03</span>
+        <span class="gb-ch-part">Part 1 · 시작하기</span>
+      </div>
+      <h2>실제 스마트폰 앱 화면 완전 해부</h2>
+      <p class="gb-lead">처음 앱을 열었을 때 헷갈리지 않도록, 실제 한국어 iOS 앱 화면의 모든 버튼과 하단 5개 탭의 역할을 위치별로 정리했습니다.</p>
+
+      <div class="gb-shot-split">
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-03.jpg" alt="메타 뮤즈 실제 스마트폰 화면 - 상단 메뉴, 아바타, 실시간 브라우저, 하단 입력창과 5개 탭">
+          <div class="gb-shot-cap">[실제 앱 화면 ②] 실제 모바일 화면의 상단 바, 브라우저 실행 카드, 입력창, 하단 5개 탭</div>
+        </div>
+        <div>
+          <h3>1) 상단 영역</h3>
+          <ul>
+            <li><strong>왼쪽 <code>=</code> (두 줄 메뉴):</strong> 메인 대화와 별개로 주제를 나누는 <strong>사이드 챗(Side Chat)</strong> 목록, 내가 만든 <strong>스페이스(Spaces)</strong>, 그리고 <strong>설정(Settings)</strong>으로 이동합니다.</li>
+            <li><strong>가운데 Muse 아바타:</strong> 현재 뮤즈가 무엇을 하고 있는지(예: <em>"예약하는 중..."</em>) 상태를 보여주며, 터치하면 어시스턴트 상태와 활동 내역을 확인할 수 있습니다.</li>
+          </ul>
+          <h3>2) 중앙 대화창 &amp; 입력창</h3>
+          <ul>
+            <li><strong>브라우저 실행 카드:</strong> 뮤즈가 클라우드 브라우저로 웹사이트를 조작하는 모습이 실시간 미리보기로 뜹니다. <strong>[브라우저 열기]</strong>를 누르면 직접 화면을 보며 개입할 수 있습니다.</li>
+            <li><strong>하단 입력창 (<code>+</code> / 메시지 / <code>🎙</code>):</strong> <code>+</code> 버튼으로 사진·PDF·문서를 첨부하고, 오른쪽 마이크(<code>🎙</code>)를 눌러 말로 지시합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3) 최하단 플로팅 5개 탭 바 (왼쪽 → 오른쪽 순서)</h3>
+      <div class="gb-table-wrap">
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>순서</th>
+              <th>아이콘 · 탭 이름</th>
+              <th>무엇을 하는 곳인가요?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1번</strong></td>
+              <td>💬 <strong>채팅 (Chat)</strong></td>
+              <td>뮤즈와 대화하고 일을 시키는 기본 메인 화면입니다.</td>
+            </tr>
+            <tr>
+              <td><strong>2번</strong></td>
+              <td>📰 <strong>피드 (Feed)</strong></td>
+              <td>내 관심사와 연결된 앱을 바탕으로 뮤즈가 정리해 주는 브리핑·정보 피드입니다.</td>
+            </tr>
+            <tr>
+              <td><strong>3번</strong></td>
+              <td>💡 <strong>아이디어 (Ideas)</strong></td>
+              <td>이메일·인스타·일정을 분석해 "이런 일을 맡겨보시면 좋아요"라고 먼저 제안하는 탭입니다.</td>
+            </tr>
+            <tr>
+              <td><strong>4번</strong></td>
+              <td>☑️ <strong>목표 (Goals)</strong></td>
+              <td>진행 중인 예약 추적(트래킹)과 마라톤·저축 같은 장기 목표를 관리합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>5번</strong></td>
+              <td>🎛️ <strong>라이브러리 / 스페이스</strong></td>
+              <td>뮤즈가 만든 PDF, 비교표, 재무 트래커 같은 맞춤형 도구들이 차곡차곡 저장됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (03 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 04 -->
+    <section class="gb-chapter" id="ch-04">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 04</span>
+        <span class="gb-ch-part">Part 2 · 핵심 기능 &amp; 세팅</span>
+      </div>
+      <h2>초보자가 꼭 익혀야 할 기본 사용 4단계 흐름</h2>
+      <p class="gb-lead">뮤즈를 쓰는 리듬은 딱 4단계입니다. 특히 <strong>3단계 '승인 확인'</strong>이 안전하게 쓰는 핵심입니다.</p>
+
+      <div class="gb-steps">
+        <div class="gb-step">
+          <div class="gb-step-num">1</div>
+          <h4>말로 목표 맡기기</h4>
+          <p>원하는 결과물과 예산·조건을 자연스럽게 말하거나 입력합니다.</p>
+        </div>
+        <div class="gb-step">
+          <div class="gb-step-num">2</div>
+          <h4>백그라운드 실행</h4>
+          <p>전용 브라우저가 스스로 검색·비교를 진행합니다. 앱을 닫아도 됩니다.</p>
+        </div>
+        <div class="gb-step">
+          <div class="gb-step-num">3</div>
+          <h4>승인 확인 (거부/허용)</h4>
+          <p>결제·이메일 발송·예약 직전 멈춰서 최종 확인 팝업을 띄웁니다.</p>
+        </div>
+        <div class="gb-step">
+          <div class="gb-step-num">4</div>
+          <h4>이어서 다듬기</h4>
+          <p>새 채팅을 열지 말고 "2번 빼고 표로 바꿔줘"처럼 바로 수정합니다.</p>
+        </div>
+      </div>
+
+      <div class="gb-shot-split">
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-02.jpg" alt="메타 뮤즈 실제 결제 승인 화면 - 주문 검토, 신용카드 Link 결제, 거부/허용 버튼">
+          <div class="gb-shot-cap">[실제 앱 화면 ③] 결제·발송 직전 반드시 멈추는 승인 카드 (거부 / 허용)</div>
+        </div>
+        <div>
+          <h3>승인 카드가 떴을 때 확인해야 할 3가지</h3>
+          <ul class="gb-check">
+            <li><span class="gb-check-icon">✓</span><span><strong>판매자 사이트 &amp; 상품 옵션:</strong> [주문 검토]를 눌러 실제 사이트와 색상·수량·날짜가 맞는지 확인합니다.</span></li>
+            <li><span class="gb-check-icon">✓</span><span><strong>예상 합계 &amp; 결제 수단:</strong> 금액과 연결된 카드(Link 등)가 의도한 것과 일치하는지 꼭 확인하세요.</span></li>
+            <li><span class="gb-check-icon">✓</span><span><strong>조금이라도 애매하면 [거부]:</strong> 거부 버튼을 누른 뒤 대화창에서 "색상을 블랙으로 바꿔서 다시 올려줘"라고 수정하면 됩니다.</span></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (04 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 05 -->
+    <section class="gb-chapter" id="ch-05">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 05</span>
+        <span class="gb-ch-part">Part 2 · 핵심 기능 &amp; 세팅</span>
+      </div>
+      <h2>첫날 5분 필수 설정 &amp; 커넥터(앱 연결) 가이드</h2>
+      <p class="gb-lead">뮤즈의 진짜 능력은 내가 평소 쓰는 앱을 연결(커넥터)할 때 열립니다. 처음에는 가볍게 1~2개부터 안전하게 시작하세요.</p>
+
+      <div class="gb-shot-split">
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-04.jpg" alt="메타 뮤즈 실제 커넥터 화면 - Gmail, Google Calendar, Instagram, Facebook 등 연결 목록">
+          <div class="gb-shot-cap">[실제 앱 화면 ④] 설정 &gt; 커넥터 화면에서 공식 로그인으로 원터치 연결</div>
+        </div>
+        <div>
+          <h3>첫날 반드시 해야 할 2가지 세팅</h3>
+          <ol>
+            <li><strong>권한을 "항상 묻기(Always ask)"로 고정:</strong> 익숙해지기 전까지는 메일 발송·일정 변경·결제 등 모든 외부 행동 전에 확인 팝업이 뜨도록 설정하세요.</li>
+            <li><strong>말투와 기본 규칙 알려주기:</strong> 첫 채팅에서 <em>"항상 간결한 한국어 존댓말을 쓰고, 비교 결과는 표로 정리해 줘"</em>라고 말해 두면 기억에 저장됩니다.</li>
+          </ol>
+
+          <h3>초보자 안전 커넥터 3단계 확장법</h3>
+          <ul>
+            <li><strong>1단계 (읽기 위주):</strong> Google Calendar, Instagram 저장 목록, 개인 보조 Gmail</li>
+            <li><strong>2단계 (국내 생활):</strong> 무신사, 올리브영, 11번가, 요기요, 마이리얼트립, 쏘카</li>
+            <li><strong>3단계 (업무 확장):</strong> 업무용 메일(초안 작성 전용), Notion, Slack, Spotify</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gb-callout rose">
+        <strong>주의!</strong>
+        회사 기밀 문서가 담긴 사내 계정이나 주거래 금융 계정은 사용법에 충분히 익숙해진 뒤에만 신중하게 연결하세요. 연결한 앱은 <strong>커넥터 메뉴에서 언제든 1초 만에 해제</strong>할 수 있습니다.
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (05 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 06 -->
+    <section class="gb-chapter" id="ch-06">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 06</span>
+        <span class="gb-ch-part">Part 2 · 핵심 기능 &amp; 세팅</span>
+      </div>
+      <h2>한국 사용자 필독! 국내 공식 제휴 서비스 총정리</h2>
+      <p class="gb-lead">메타 뮤즈는 한국 출시와 함께 국내 대표 쇼핑·패션·여행·배달·음악 플랫폼과 공식 제휴를 맺어, 한국어 명령만으로 여러 앱을 넘나들며 비교·추천합니다.</p>
+
+      <div class="gb-grid-3">
+        <div class="gb-card">
+          <div class="gb-card-title">🛍️ 쇼핑 · 패션 · 뷰티</div>
+          <div class="gb-chips">
+            <span class="gb-chip">무신사</span>
+            <span class="gb-chip">29CM</span>
+            <span class="gb-chip">11번가</span>
+            <span class="gb-chip">G마켓</span>
+            <span class="gb-chip">CJ온스타일</span>
+            <span class="gb-chip">CJ올리브영</span>
+            <span class="gb-chip">알리익스프레스</span>
+          </div>
+          <p>인스타 저장 스타일 분석 + 여러 쇼핑몰 가격·리뷰·배송비 일괄 비교에 최강입니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">✈️ 여행 · 이동 · 배달</div>
+          <div class="gb-chips">
+            <span class="gb-chip">마이리얼트립</span>
+            <span class="gb-chip">쏘카</span>
+            <span class="gb-chip">아고다</span>
+            <span class="gb-chip">요기요</span>
+          </div>
+          <p>숙소·렌터카·현지 투어 통합 견적표 작성부터 저녁 배달 메뉴 비교까지 연결됩니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">🎵 SNS · 엔터테인먼트</div>
+          <div class="gb-chips">
+            <span class="gb-chip">인스타그램</span>
+            <span class="gb-chip">지니뮤직</span>
+            <span class="gb-chip">스포티파이</span>
+          </div>
+          <p>저장해 둔 맛집·카페·코디 게시물을 기억해 취향 맞춤 추천과 플레이리스트를 구성합니다.</p>
+        </div>
+      </div>
+
+      <div class="gb-callout teal">
+        <strong>한국형 베스트 조합 예시</strong>
+        <strong>인스타그램 + 무신사/29CM:</strong> 저장해 둔 코디 사진과 비슷한 예산대 옷 찾기<br>
+        <strong>인스타그램 + 아고다 + 쏘카:</strong> 저장한 제주 카페 근처 숙소와 공항 렌터카 한 번에 비교하기
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (06 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 07 -->
+    <section class="gb-chapter" id="ch-07">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 07</span>
+        <span class="gb-ch-part">Part 2 · 핵심 기능 &amp; 세팅</span>
+      </div>
+      <h2>놓치면 아까운 핵심 3기능: 아이디어 · 목표 · 스페이스</h2>
+      <p class="gb-lead">초보자들이 채팅만 쓰고 지나치기 쉬운 3가지 기능입니다. 실제 화면을 보면 어떻게 써야 할지 바로 감이 잡힙니다.</p>
+
+      <div class="gb-shot-gallery">
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-05.jpg" alt="메타 뮤즈 아이디어 탭 실제 화면">
+          <div class="gb-shot-cap">[실제 화면 ⑤] 💡 아이디어 탭<br>이메일 환불 추적, 인스타 저장 식당 예약 등 에이전트가 먼저 제안</div>
+        </div>
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-07.jpg" alt="메타 뮤즈 목표 탭 실제 화면">
+          <div class="gb-shot-cap">[실제 화면 ⑥] ☑️ 목표 탭<br>단기 예약 '트래킹'과 마라톤·저축 같은 장기 '목표'를 한눈에 관리</div>
+        </div>
+        <div class="gb-shot-frame">
+          <img src="muse-shots/muse-kr-06.jpg" alt="메타 뮤즈 재무 관리 트래커 스페이스 실제 화면">
+          <div class="gb-shot-cap">[실제 화면 ⑦] 🎛️ 스페이스(Spaces)<br>대화 한 줄로 '재무 관리 트래커' 같은 나만의 미니 앱을 즉시 생성</div>
+        </div>
+      </div>
+
+      <div class="gb-grid-3">
+        <div class="gb-card">
+          <div class="gb-card-title">💡 아이디어 탭 활용법</div>
+          <p>뭘 시켜야 할지 막막할 때 하루 한 번 열어보세요. 연결된 메일·인스타에서 놓친 환불이나 예약 기회를 먼저 짚어줍니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">☑️ 목표(Goals) 탭 활용법</div>
+          <p>단발성 질문이 아니라 <em>"매달 30만 원씩 여행 자금 모으기"</em>나 <em>"오마카세 빈자리 트래킹"</em>처럼 계속 챙겨야 할 일을 등록해 두세요.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">🎛️ 스페이스(Spaces) 활용법</div>
+          <p><em>"내 지출과 구독을 한눈에 보는 트래커를 스페이스로 만들어줘"</em>라고 하면, 계속 업데이트되는 전용 대시보드 위젯을 만들어 줍니다.</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (07 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 08 -->
+    <section class="gb-chapter" id="ch-08">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 08</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>한 번에 원하는 결과를 얻는 '4요소 위임 공식' (O-R-B-S)</h2>
+      <p class="gb-lead">뮤즈에게 막연하게 시키면 수정하느라 시간과 토큰을 낭비합니다. 신입 비서에게 업무 지시서를 주듯 아래 4가지를 넣어 보세요.</p>
+
+      <div class="gb-grid-2">
+        <div class="gb-card">
+          <div class="gb-card-title">1. O · Outcome (원하는 결과물)</div>
+          <p>최종 형태를 못 박습니다. (예: 5개 후보 비교표, 이메일 초안 1통, 시간대별 여행 동선표)</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">2. R · Resources (참고할 앱·조건)</div>
+          <p>볼 곳과 기준을 알려줍니다. (예: 무신사·29CM, 예산 7만 원 이하, 평점 4.5 이상)</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">3. B · Boundaries (금지선)</div>
+          <p>하지 말아야 할 일을 적습니다. (예: 품절 상품 제외, 화요일 일정은 건드리지 마)</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">4. S · Stop Point (멈출 지점)</div>
+          <p>어디서 멈추고 물어볼지 정합니다. (예: 장바구니·결제·발송 직전에 멈추고 내 확인 받아)</p>
+        </div>
+      </div>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge bad">아쉬운 지시 (막연함)</span>
+          <p class="gb-prompt-q">"연말 모임에 입을 옷 좀 찾아줘."</p>
+          <p class="gb-prompt-note">예산, 취향, 볼 쇼핑몰, 정리 형식이 없어 여러 번 다시 물어야 합니다.</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">잘 쓴 위임 지시 (4요소 적용)</span>
+          <p class="gb-prompt-q">"[R] 내가 인스타에 저장한 패션 게시물 스타일을 참고해 무신사와 29CM에서 7만 원 이하 겨울 니트를 찾아줘. [O] 가격·평점·배송일을 표로 5개만 정리해 라이브러리에 저장해 줘. [B/S] 품절은 빼고, 장바구니 담기나 결제는 내 승인 없이 절대 진행하지 마."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (08 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 09 -->
+    <section class="gb-chapter" id="ch-09">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 09</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>실전 예시 ① 일상 · 가족 · 생활 관리 (10선)</h2>
+      <p class="gb-lead">바로 복사하거나 말로 그대로 따라 해 볼 수 있는 일상 밀착형 예시입니다.</p>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">1. 가정통신문·서류 작성</span>
+          <p class="gb-prompt-q">"이메일에 온 이번 주 학교 안내문 중 마감일이 있는 서류를 찾아 정리해 주고, 제출 전날 저녁 8시에 알림을 맞춰줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">2. 인스타 저장 맛집 코스</span>
+          <p class="gb-prompt-q">"최근 3개월간 내가 인스타그램에 저장한 성수동 카페·맛집을 동선 순으로 묶어 토요일 오후 반나절 코스를 짜줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">3. 기념일 식당 예약 준비</span>
+          <p class="gb-prompt-q">"다음 주 토요일 저녁 7시, 2인 기념일 식사하기 좋은 강남권 식당 3곳을 찾아 예약 가능 여부를 확인하고 비교해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">4. 냉장고 재료 주간 식단</span>
+          <p class="gb-prompt-q">"냉장고에 닭가슴살, 두부, 양배추, 달걀이 있어. 5일치 저녁 식단표와 부족한 재료 장보기 체크리스트를 스페이스로 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">5. 항공권·주문 환불 추적</span>
+          <p class="gb-prompt-q">"이메일에서 지난달 취소한 항공권 환불 안내 메일을 찾아보고, 환불 완료 메일이 아직 안 왔다면 고객센터 문의 초안을 써줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">6. 가족 행사 일정 조율</span>
+          <p class="gb-prompt-q">"내 구글 캘린더에서 이번 달 일요일 중 오후 시간이 비어 있는 날을 모두 찾아 가족 식사 후보 날짜 3개를 뽑아줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">7. 병원·건강검진 준비</span>
+          <p class="gb-prompt-q">"다음 주 건강검진 전날 금식 시간과 주의사항을 캘린더 알림으로 등록해 주고, 준비물 체크리스트를 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">8. 운동 루틴 트래커</span>
+          <p class="gb-prompt-q">"주 3회 5km 러닝 목표를 만들고, 4주 동안 페이스를 서서히 올리는 훈련 계획을 목표 탭에 등록해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">9. 아침 1분 맞춤 브리핑</span>
+          <p class="gb-prompt-q">"매일 아침 내 오늘 일정, 중요한 안 읽은 메일 3건, 서울 날씨와 옷차림 추천을 5줄로 요약해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">10. 아이·반려동물 용품 알림</span>
+          <p class="gb-prompt-q">"우리 강아지 사료가 보통 4주마다 떨어져. 3주 반마다 재주문 알림을 주고, 이전 구매 가격과 현재 최저가를 비교해 줘."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (09 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section class="gb-chapter" id="ch-10">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 10</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>실전 예시 ② 한국 쇼핑 · 뷰티 · 배달 (8선)</h2>
+      <p class="gb-lead">무신사·29CM·11번가·G마켓·올리브영·요기요 등 국내 제휴 앱을 100% 활용하는 프롬프트입니다.</p>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">1. 3개 쇼핑몰 최저가 비교</span>
+          <p class="gb-prompt-q">"무신사, 11번가, G마켓에서 '겨울 경량 패딩' 중 평점 4.5 이상, 15만 원 이하 인기 상품 5개를 찾아 가격·배송비·리뷰 핵심을 표로 비교해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">2. 올리브영 예산별 선물</span>
+          <p class="gb-prompt-q">"CJ올리브영에서 30대 직장인 동료에게 선물하기 좋은 3만 원대 핸드크림·립밤 세트 3가지를 골라 추천 이유와 함께 정리해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">3. 요기요 저녁 메뉴 고르기</span>
+          <p class="gb-prompt-q">"요기요에서 내 위치 기준 배달비 3천 원 이하, 평점 4.7 이상인 떡볶이·분식 가게 3곳과 대표 세트 가격을 비교해 줘. 주문은 내가 고른 뒤에 진행해."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">4. 리뷰 단점만 쏙 뽑아보기</span>
+          <p class="gb-prompt-q">"11번가와 G마켓에서 10만 원대 로봇청소기 상위 3개 제품의 별점 1~3점 리뷰만 요약해서 공통 단점을 비교해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">5. 알리익스프레스 가성비 소품</span>
+          <p class="gb-prompt-q">"알리익스프레스에서 데스크테리어용 2만 원 이하 조명·정리함 중 한국 리뷰가 많고 배송이 빠른 상품 4개를 추려줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">6. 29CM 감성 집들이 선물</span>
+          <p class="gb-prompt-q">"29CM에서 신혼부부 집들이 선물로 좋은 5만 원대 홈리빙·디퓨저 아이템 5개를 골라 선물 포장 가능 여부까지 표로 정리해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">7. 관심 상품 가격 하락 추적</span>
+          <p class="gb-prompt-q">"내가 찜한 이 유모차/가전 모델이 20만 원 이하로 할인할 때 바로 알려주도록 목표 탭에서 가격 트래킹을 시작해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">8. 생필품 월간 장바구니</span>
+          <p class="gb-prompt-q">"화장지, 세탁세제, 생수 2L 묶음의 11번가·G마켓 개당 단가를 계산해서 가장 저렴한 조합으로 정리해 줘. 결제는 내 확인 후 진행해."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (10 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 11 -->
+    <section class="gb-chapter" id="ch-11">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 11</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>실전 예시 ③ 여행 · 티켓 · 이동 예약 (6선)</h2>
+      <p class="gb-lead">아고다·쏘카·마이리얼트립과 전용 브라우저를 결합하면 여행 준비 시간이 몇 시간에서 5분으로 줄어듭니다.</p>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">1. 제주 1박 2일 통합 견적</span>
+          <p class="gb-prompt-q">"다음 주말(토~일) 2인 제주 여행을 준비 중이야. 아고다에서 애월 15만 원 이하 조식 포함 숙소 3곳, 쏘카 제주공항 중형 SUV 24시간 비용, 마이리얼트립 오후 체험 2가지를 조사해 총 예산표로 정리해 줘. 예약은 절대 먼저 하지 마."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">2. 영화·공연 티켓 오픈 알림</span>
+          <p class="gb-prompt-q">"내가 관심 있는 이 영화/공연의 주말 저녁 예매가 열리면 바로 알려주고, 중앙 좌석 2자리 선택 화면까지 준비해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">3. 해외여행 항공권 가격 비교</span>
+          <p class="gb-prompt-q">"다음 달 금~일 도쿄 왕복 항공권 중 위탁수하물 포함 40만 원 이하 직항편 4개를 시간대별로 정리해 표로 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">4. 동행자 공유용 일정표</span>
+          <p class="gb-prompt-q">"확정된 2박 3일 부산 여행 숙소와 맛집 목록을 이동 시간 포함 타임테이블로 만들고, 카톡에 붙여넣기 좋은 요약본을 뽑아줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">5. 여행 준비물 스페이스</span>
+          <p class="gb-prompt-q">"3박 4일 일본 온천 여행 날씨를 확인하고, 의류·상비약·전자기기 체크리스트를 스페이스에 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge purple">6. 렌터카 vs KTX 비용 비교</span>
+          <p class="gb-prompt-q">"서울에서 강릉 2인 당일치기 기준으로 KTX 왕복+택시 비용과 쏘카 대여+주유/통행료 예상 비용을 비교해 줘."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (11 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 12 -->
+    <section class="gb-chapter" id="ch-12">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 12</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>실전 예시 ④ 업무 · 이메일 · 캘린더 · 리서치 (8선)</h2>
+      <p class="gb-lead">반복되는 일정 조율, 이메일 초안, 시장 조사를 백그라운드로 넘겨두고 본업에 집중하세요.</p>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">1. 겹치는 회의 자동 해결</span>
+          <p class="gb-prompt-q">"내 구글 캘린더에서 다음 주 겹치는 일정을 찾고, 각 참석자에게 보낼 정중한 일정 변경 요청 메일 초안을 작성해 줘. (발송은 내 승인 후)"</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">2. 안 읽은 중요 메일 3분 컷</span>
+          <p class="gb-prompt-q">"오늘 온 Gmail 중 뉴스레터·광고는 제외하고, 답장이 필요한 메일만 5건 추려 핵심 내용과 답장 초안을 정리해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">3. 경쟁사·시장 비교 리포트</span>
+          <p class="gb-prompt-q">"국내 주요 AI 서비스 4곳의 최근 요금제와 핵심 기능을 웹에서 조사해 비교표와 시사점 3줄로 정리해서 라이브러리에 저장해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">4. 미팅 전 상대방 브리핑</span>
+          <p class="gb-prompt-q">"내일 오후 2시 미팅 참석자 관련 지난 이메일과 최근 뉴스 3건을 찾아 1페이지 분량 사전 브리핑 노트로 정리해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">5. 영문 메일 자연스럽게 번역·회신</span>
+          <p class="gb-prompt-q">"방금 온 영문 파트너사 메일을 요약하고, '일정은 긍정적이지만 예산은 10% 조율이 필요하다'는 취지의 정중한 영문 회신 초안을 써줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">6. 주간 업무 보고서 자동 취합</span>
+          <p class="gb-prompt-q">"이번 주 캘린더 일정과 보낸 메일함에서 완료한 프로젝트 항목을 모아 '완료 / 진행 중 / 다음 주 계획' 형식의 주간 보고서 초안을 써줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">7. PDF 계약서·제안서 핵심 요약</span>
+          <p class="gb-prompt-q">"(PDF 첨부 후) 이 문서에서 일정, 비용, 위약금·해지 조건 등 주의 깊게 봐야 할 조항만 표로 뽑아줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge">8. 영수증 이메일 경비 정산</span>
+          <p class="gb-prompt-q">"지난달 Gmail에 들어온 교통비·식대·구독 영수증 메일을 모아 날짜·업체·금액 표로 정리해 줘."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (12 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 13 -->
+    <section class="gb-chapter" id="ch-13">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 13</span>
+        <span class="gb-ch-part">Part 3 · 실전 프롬프트 40선</span>
+      </div>
+      <h2>실전 예시 ⑤ 크리에이터 · 블로그 · 재무 관리 (8선)</h2>
+      <p class="gb-lead">콘텐츠 제작자, 1인 사업자, 가계부·구독 관리가 필요한 분들을 위한 실전 활용법입니다.</p>
+
+      <div class="gb-prompt-grid">
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">1. 새는 구독료 &amp; 지출 분석</span>
+          <p class="gb-prompt-q">"최근 3개월 거래 내역을 분석해 전달 대비 늘어난 지출 항목과 90일 동안 안 쓴 구독 서비스를 찾아내고, 재무 관리 트래커 스페이스로 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">2. 유튜브·블로그 소재 발굴</span>
+          <p class="gb-prompt-q">"이번 주 한국에서 가장 화제가 된 AI 신기능 5가지를 조사하고, 초보자 눈높이의 블로그 제목 5개와 목차 초안을 짜줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">3. 콘텐츠 발행 캘린더 스페이스</span>
+          <p class="gb-prompt-q">"유튜브 주 2회, 블로그 주 3회 발행 목표를 관리할 수 있는 콘텐츠 제작 체크리스트 스페이스를 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">4. 인스타그램 반응 좋은 글 분석</span>
+          <p class="gb-prompt-q">"내가 인스타에 저장한 레퍼런스 게시물들의 공통 키워드와 후킹 문구 패턴 5가지를 분석해 표로 정리해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">5. 영상 대본 &amp; 숏폼 리사이징</span>
+          <p class="gb-prompt-q">"이 긴 블로그 글(또는 메모)을 60초 숏폼 영상 대본 1개와 인스타그램 카드뉴스 5장 문구로 각각 변환해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">6. 고정비 절약 시뮬레이션</span>
+          <p class="gb-prompt-q">"내 통신비·OTT·배달비 지출을 기준으로 월 10만 원을 아낄 수 있는 현실적인 대안 3가지를 계산해 줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">7. 목표 자금 저축 계산기</span>
+          <p class="gb-prompt-q">"1년 뒤 350만 원 여행/교체 자금을 모으려면 매달 얼마씩 모아야 하는지 계산하고 목표 탭에 월별 체크 항목을 만들어줘."</p>
+        </div>
+        <div class="gb-prompt">
+          <span class="gb-prompt-badge good">8. 플레이리스트 분위기 큐레이션</span>
+          <p class="gb-prompt-q">"스포티파이/지니뮤직에서 야근할 때 집중 잘 되는 잔잔한 로파이·재즈 플레이리스트 3개를 추천해 줘."</p>
+        </div>
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (13 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 14 -->
+    <section class="gb-chapter" id="ch-14">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 14</span>
+        <span class="gb-ch-part">Part 4 · 고수 꿀팁 &amp; 보안</span>
+      </div>
+      <h2>고수들의 핵심 습관: 메인챗 vs 사이드챗 완벽 분할법</h2>
+      <p class="gb-lead">뮤즈를 며칠 쓰다 보면 "어? 왜 내 취향을 까먹었지?" 또는 "대화가 너무 길어져서 느려졌어"라는 고민이 생깁니다. 해답은 <strong>메인챗과 사이드챗의 역할 분리</strong>입니다.</p>
+
+      <div class="gb-table-wrap">
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>메인챗 (Main Chat)</th>
+              <th>사이드챗 (Side Chat · 왼쪽 <code>=</code> 메뉴)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>핵심 역할</strong></td>
+              <td>내 취향, 고정 규칙, 장기 프로젝트가 쌓이는 <strong>'핵심 기억 공간'</strong></td>
+              <td>특정 주제만 따로 파고드는 <strong>'분리된 작업방'</strong></td>
+            </tr>
+            <tr>
+              <td><strong>언제 쓰나요?</strong></td>
+              <td>말투 지정, 선호 브랜드, 가족 정보, 매일 반복 루틴 세팅</td>
+              <td>일회성 레시피 검색, 특정 여행 조사, 블로그 초안 작성</td>
+            </tr>
+            <tr>
+              <td><strong>기억 반영</strong></td>
+              <td>핵심 프로필·기억에 강하게 누적 반영됨</td>
+              <td>메인 대화 흐름을 어지럽히지 않고 독립 유지</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gb-callout purple">
+        <strong>실전 노하우</strong>
+        "앞으로 나한테는 무조건 표로 답해줘" 같은 <strong>중요한 규칙·성향 피드백은 반드시 메인챗</strong>에서 말하세요. 반대로 일회성 조사나 딴길로 새는 질문은 왼쪽 <code>=</code> 메뉴에서 <strong>사이드챗</strong>을 열어 처리하면 메인 기억도 깔끔해지고 토큰도 절약됩니다.
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (14 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 15 -->
+    <section class="gb-chapter" id="ch-15">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 15</span>
+        <span class="gb-ch-part">Part 4 · 고수 꿀팁 &amp; 보안</span>
+      </div>
+      <h2>토큰 절약 &amp; 생산성 2배 높이는 실전 꿀팁 6선</h2>
+      <p class="gb-lead">뮤즈는 클라우드 브라우저를 직접 돌리기 때문에, 지시 방식에 따라 같은 결과라도 토큰 소모량이 3~5배 차이 납니다.</p>
+
+      <ul class="gb-check">
+        <li><span class="gb-check-icon">1</span><span><strong>가입 후 48시간 이내 초대코드 <span class="gb-code-inline">2ONXM8</span><button type="button" class="gb-copy-btn-sm" data-copy="2ONXM8">복사</button> 입력:</strong> 두 번째 글자는 숫자 0이 아닌 알파벳 대문자 O입니다. 로그인 후 <code>설정 &gt; 일반 &gt; 초대 코드 사용</code>에 붙여넣어 초기 보너스 토큰(10억 토큰 등)을 확보하세요.</span></li>
+        <li><span class="gb-check-icon">2</span><span><strong>"상위 3~5개만 비교"로 탐색 범위 제한:</strong> "다 찾아줘"라고 하면 웹페이지를 수십 개 열어 토큰을 크게 씁니다. 개수와 가격 범위를 처음부터 좁혀 주세요.</span></li>
+        <li><span class="gb-check-icon">3</span><span><strong>작업 단위로 사이드챗 활용:</strong> 한 대화창에 잡다한 내용이 너무 길게 쌓이면 매번 읽는 문맥이 커집니다. 주제가 바뀌면 새 사이드챗을 여세요.</span></li>
+        <li><span class="gb-check-icon">4</span><span><strong>권한 '항상 묻기'로 폭주 방지:</strong> 잘못된 방향으로 여러 단계를 진행하며 토큰을 낭비하는 것을 막아줍니다.</span></li>
+        <li><span class="gb-check-icon">5</span><span><strong>음성 모드 + 백그라운드 조합:</strong> 출근길에 음성으로 <em>"오늘 겹치는 일정 정리해 줘"</em>라고 말하고 폰을 주머니에 넣으면 사무실 도착 전 완료 알림이 옵니다.</span></li>
+        <li><span class="gb-check-icon">6</span><span><strong>반복해서 보는 정보는 스페이스로 고정:</strong> 매번 채팅으로 다시 묻지 말고, 한 번 스페이스(트래커·플래너)로 만들어 두면 탭 한 번으로 확인 끝!</span></li>
+      </ul>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (15 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 16 -->
+    <section class="gb-chapter" id="ch-16">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 16</span>
+        <span class="gb-ch-part">Part 4 · 고수 꿀팁 &amp; 보안</span>
+      </div>
+      <h2>보안 구조(Secure VM · 센티널) &amp; 꼭 알아둘 한계점</h2>
+      <p class="gb-lead">내 계정과 결제 정보를 다루는 만큼, 뮤즈가 어떻게 안전을 지키는지 그리고 무엇은 주의해야 하는지 정확히 알고 쓰세요.</p>
+
+      <div class="gb-grid-3">
+        <div class="gb-card">
+          <div class="gb-card-title">1. Muse Secure VM</div>
+          <p>사용자마다 완전히 격리된 개인 전용 클라우드 Linux 가상 머신이 배정됩니다. 다른 사용자의 에이전트가 내 데이터에 접근할 수 없습니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">2. 자격증명 격리 (authd)</div>
+          <p>비밀번호와 카드 번호는 별도 보안 저장소에 격리되며, AI 모델 자체가 비밀번호 원문을 직접 볼 수 없는 구조로 설계되어 있습니다.</p>
+        </div>
+        <div class="gb-card">
+          <div class="gb-card-title">3. 센티널 (Sentinel)</div>
+          <p>VM 내부에서 시스템 수준으로 분리된 보안 감시 에이전트가 모든 외부 전송을 검사하고, 결제·발송 전 사용자 승인(거부/허용)을 강제합니다.</p>
+        </div>
+      </div>
+
+      <h3>초보자가 알아두어야 할 현실적인 한계 3가지</h3>
+      <ul>
+        <li><strong>일부 외부 사이트의 에이전트 차단:</strong> 아마존 등 일부 글로벌 대형 사이트나 보안 정책이 강한 웹사이트는 자동화 브라우저 접근을 막을 수 있습니다. 국내 공식 제휴 커넥터를 우선 활용하세요.</li>
+        <li><strong>AI의 착각 가능성:</strong> 날짜·금액·수신자 이름을 간혹 잘못 읽을 수 있습니다. 승인 팝업이 뜰 때 습관적으로 [허용]을 누르지 말고 숫자 3가지는 꼭 눈으로 확인하세요.</li>
+        <li><strong>이상 동작 시 즉시 개입:</strong> 뮤즈가 엉뚱한 화면에서 헤매면 브라우저 카드의 <strong>[브라우저 열기]</strong>로 직접 조작하거나 작업을 중지할 수 있습니다.</li>
+      </ul>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (16 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 17 -->
+    <section class="gb-chapter" id="ch-17">
+      <div class="gb-ch-header">
+        <span class="gb-ch-tag">CHAPTER 17</span>
+        <span class="gb-ch-part">Part 4 · 고수 꿀팁 &amp; 보안</span>
+      </div>
+      <h2>초보자 첫 주 7일 실천 로드맵 &amp; 자주 묻는 질문</h2>
+      <p class="gb-lead">기능을 다 외우려 하지 마세요. 아래 순서대로 하루 5분씩만 써 보면 일주일 만에 자연스럽게 손에 익습니다.</p>
+
+      <div class="gb-table-wrap">
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>일차</th>
+              <th>오늘의 5분 미션</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Day 1</strong></td><td>앱 설치 · 로그인 · 48시간 이내 <code>설정 &gt; 일반 &gt; 초대 코드 사용</code>에 <span class="gb-code-inline">2ONXM8</span><button type="button" class="gb-copy-btn-sm" data-copy="2ONXM8">복사</button> 붙여넣기 · 권한 <strong>'항상 묻기'</strong> 설정 및 말투 규칙 입력</td></tr>
+            <tr><td><strong>Day 2</strong></td><td>Google Calendar 1개만 연결하고 <em>"이번 주 일정 5줄로 요약해 줘"</em> 테스트</td></tr>
+            <tr><td><strong>Day 3</strong></td><td>Instagram 연결 후 저장해 둔 맛집·카페로 주말 반나절 코스 짜보기</td></tr>
+            <tr><td><strong>Day 4</strong></td><td>4요소 공식(O-R-B-S)으로 무신사·11번가·올리브영 관심 상품 3개 비교표 만들기</td></tr>
+            <tr><td><strong>Day 5</strong></td><td>💡 <strong>아이디어 탭</strong>을 열어 뮤즈가 먼저 제안한 항목 1개 실행해 보기</td></tr>
+            <tr><td><strong>Day 6</strong></td><td>사이드챗에서 주말 여행 계획이나 지출 트래커를 🎛️ <strong>스페이스</strong>로 만들어 보기</td></tr>
+            <tr><td><strong>Day 7</strong></td><td>이동 중 음성 모드(<code>🎙</code>)로 짧은 업무를 맡기고 앱을 닫아 백그라운드 알림 체험하기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>자주 묻는 질문 (클릭해서 답변 보기)</h3>
+      <details class="gb-faq">
+        <summary>Q1. 내가 자는 사이에 내 허락 없이 결제되거나 이메일이 발송될 수 있나요?</summary>
+        <p>아니요. 센티널 보안 시스템이 결제, 예약 확정, 이메일 발송 같은 되돌리기 어려운 행동 직전에 자동으로 멈추고 <strong>[거부 / 허용]</strong> 승인 팝업을 띄웁니다. 사용자가 직접 허용을 눌러야만 실행됩니다.</p>
+      </details>
+      <details class="gb-faq">
+        <summary>Q2. 작업을 시켜놓고 앱을 완전히 꺼도 괜찮나요?</summary>
+        <p>네! 뮤즈는 내 스마트폰이 아니라 클라우드의 전용 가상 컴퓨터(Secure VM)에서 작업합니다. 앱을 닫고 다른 일을 하시면 완료되거나 승인이 필요할 때 알림으로 알려줍니다.</p>
+      </details>
+      <details class="gb-faq">
+        <summary>Q3. 무료 플랜은 기간이 지나면 못 쓰나요?</summary>
+        <p>기간 제한 없는 무료 플랜이며, 주간 토큰 한도가 매주 갱신됩니다. 일상적인 비교 검색, 일정 정리, 커넥터 체험은 무료 플랜만으로도 충분히 시작할 수 있습니다.</p>
+      </details>
+      <details class="gb-faq">
+        <summary>Q4. 연결한 앱(Gmail, 인스타그램 등) 권한을 나중에 끊을 수 있나요?</summary>
+        <p>네. 앱 내 <strong>커넥터(Connectors)</strong> 메뉴에서 연결된 앱을 눌러 언제든 즉시 연결을 해제할 수 있습니다.</p>
+      </details>
+      <details class="gb-faq">
+        <summary>Q5. 같은 질문을 했는데 매번 결과가 조금씩 달라요. 어떻게 해야 하나요?</summary>
+        <p>8장의 <strong>4요소 위임 공식(결과물·참고 앱·금지선·멈출 지점)</strong>을 넣어 지시하고, 마음에 안 드는 부분은 새 채팅을 열지 말고 바로 이어서 수정 요청을 하면 훨씬 정확해집니다.</p>
+      </details>
+
+      <div class="gb-callout teal">
+        <strong>가이드북을 마치며</strong>
+        완벽한 프롬프트를 고민하기보다, 오늘 바로 앱을 열고 <strong>가장 귀찮은 비교 검색 1가지</strong>를 뮤즈에게 맡겨보는 것이 최고의 시작입니다.
+      </div>
+      <footer class="gb-ch-footer">
+        <span class="gb-ch-footer-brand">김부장월드 · Meta Muse 가이드북 (17 / 17)</span>
+        <span class="gb-ch-footer-links"><a href="https://ai-world-wine.vercel.app" target="_blank" rel="noopener noreferrer">김부장월드 홈 ↗</a> · <a href="https://ai-world-wine.vercel.app/insights" target="_blank" rel="noopener noreferrer">AI 인사이트 더 보기 ↗</a></span>
+      </footer>
+    </section>
+
+  </main>
+</div>
+<script>
+(function () {
+  function copyText(text, btn) {
+    var orig = btn.textContent;
+    function done() {
+      btn.classList.add('copied');
+      btn.textContent = btn.classList.contains('gb-copy-btn-sm') ? '복사됨 ✓' : '복사 완료! ✓';
+      setTimeout(function () {
+        btn.classList.remove('copied');
+        btn.textContent = orig;
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+  function fallback(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    copyText(btn.getAttribute('data-copy'), btn);
+  });
+})();
+</script>
+</body>
+</html>
